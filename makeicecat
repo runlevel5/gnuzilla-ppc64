@@ -341,6 +341,11 @@ apply_patches()
     local file_to_append
     local dir
 
+    # The ppc64-*.patch files add the PPC64 JIT and SIMD ports from
+    # https://github.com/runlevel5/firefox-ppc64 (release
+    # FIREFOX_153_8_0esr_RELEASE_PPC64).  They must be applied in numeric
+    # order, which the glob below guarantees.  ppc64-017-widevine-eme.patch
+    # from that release is deliberately left out: IceCat disables EME.
     shopt -s nullglob
     for patch in "${DATADIR}"/patches/*.patch; do
         echo Patching with file: $patch
